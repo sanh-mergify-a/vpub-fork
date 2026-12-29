@@ -1,4 +1,8 @@
 queue_rules:
   - name: default
-    queue_conditions:
-      - label = canary-sanh-mergify-v-pub
+    merge_method: merge
+    update_method: rebase
+    batch_size: 1
+    queue_conditions: []
+    merge_conditions:
+      - check-success = never
