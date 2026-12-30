@@ -1,8 +1,23 @@
+merge_queue:
+  max_parallel_checks: 1
 queue_rules:
   - name: default
     merge_method: merge
-    update_method: rebase
+    update_method: merge
+    update_bot_account: sanhacks3
     batch_size: 1
-    queue_conditions: []
-    merge_conditions:
-      - check-success = never
+    queue_conditions:
+      - -label = hold
+pull_request_rules:
+  - name: upd
+    conditions:
+      - label = upd
+    actions:
+      update:
+        bot_account: sanhacks3
+  - name: reb
+    conditions:
+      - label = reb
+    actions:
+      rebase:
+        bot_account: sanhacks3
